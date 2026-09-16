@@ -1404,6 +1404,7 @@ class TestSalePrices(SaleCommon):
         order.pricelist_id = eur_pricelist
         order._recompute_prices()
         self.assertAlmostEqual(order.amount_total, (100 + 50 + 10) * eur_curr.rate, 2)
+<<<<<<< 5cae0b7cc634393e9a962c3f82b4ff91c00ae2d9
 
 
 @tagged("post_install", "-at_install")
@@ -1458,3 +1459,32 @@ class TestSaleCurrencyWithoutPricelists(SaleCommon):
         order = order_form.record
 
         self.assertRecordValues(order.order_line, [{"price_unit": 200.0, "discount": 10.0}])
+||||||| 4170fd70b28b669b15ec07164df02a473db6c561
+=======
+
+    def test_productless_line_pricelist_recompute(self):
+        """Check the pricelist change doesn't reset the price_unit of a productless line."""
+        order = self._create_so(
+            order_line=[
+                Command.create({"product_id": self.product.id, "product_uom_qty": 3.0}),
+                Command.create({"name": "Productless Manual Service", "price_unit": 11}),
+            ]
+        )
+
+        fixed_price_pricelist = self.env["product.pricelist"].create({
+            "name": "Fixed Price Pricelist",
+            "item_ids": [
+                Command.create({
+                    "applied_on": "3_global",
+                    "compute_price": "fixed",
+                    "fixed_price": 1,
+                })
+            ],
+        })
+
+        order.pricelist_id = fixed_price_pricelist
+        order._onchange_pricelist_id_recompute_prices()
+
+        self.assertEqual(order.order_line[0].price_unit, 1)
+        self.assertEqual(order.order_line[1].price_unit, 11)
+>>>>>>> 9b7ffb0130798d1d18c6c1cfbee6a580ef63d15a
