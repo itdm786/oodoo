@@ -168,10 +168,28 @@
                     --o-focus-ring: var(--o-focus-ring-inset);
                 }
 
-                @for $i from 0 through 5 {
-                    &.o_wblog_toc_link_#{$i} {
-                        padding-left: $spacer * (0.75 + $i);
-                    }
+                &.o_wblog_toc_link_0 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 0.75);
+                }
+
+                &.o_wblog_toc_link_1 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 1.75);
+                }
+
+                &.o_wblog_toc_link_2 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 2.75);
+                }
+
+                &.o_wblog_toc_link_3 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 3.75);
+                }
+
+                &.o_wblog_toc_link_4 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 4.75);
+                }
+
+                &.o_wblog_toc_link_5 {
+                    padding-left: calc(var(--o-bs-spacer-3) * 5.75);
                 }
 
                 /* Prevent long titles from making the sidebar scroll. */
