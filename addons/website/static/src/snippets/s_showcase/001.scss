@@ -1,7 +1,7 @@
 .s_showcase[data-vcss='001'] {
     @media (min-width: 992px) { /* media-breakpoint-up(lg) */
         /* Left-right separator */
-        .container, .container-fluid {
+        .container, .container-fluid, .o_container_small {
             position: relative;
 
             &:before {
