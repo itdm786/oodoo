@@ -5,7 +5,15 @@
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
+<<<<<<< 8712e3cf59399722af026240e7c474eb2e36b629
             <xpath expr="//group[@name='sale_info_group']" position="inside">
+||||||| e5c491c25a2dd07adb1a94b62ecb5fe178a43e0a
+            <xpath expr="//group[@name='sale_info_group']" position="inside">
+                <field name="l10n_in_edi_show_cancel" invisible="1"/>
+=======
+            <xpath expr="//group[@name='accounting_info_group']" position="inside">
+                <field name="l10n_in_edi_show_cancel" invisible="1"/>
+>>>>>>> 2652d055477ffc6ff5f00a446fa5d5a96fd3d47e
                 <field name="l10n_in_edi_cancel_reason" invisible="country_code != 'IN' or state != 'posted' or not l10n_in_edi_show_cancel"/>
                 <field name="l10n_in_edi_cancel_remarks" invisible="country_code != 'IN' or state != 'posted' or not l10n_in_edi_show_cancel"/>
             </xpath>
