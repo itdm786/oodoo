@@ -1,3 +1,27 @@
+.o-mail-AvatarCardRoles-role {
+    background-color: var(--gray-100);
+    line-height: 1.6;
+
+    .o-mail-AvatarCardRoles-removeIcon {
+        font-size: 0.75em;
+    }
+}
+
+.o-mail-AvatarCardRoles-remove,
+.o-mail-AvatarCardRoles-add {
+    &:hover {
+        color: var(--body-color) !important;
+    }
+}
+
+.o-mail-AvatarCardRoles-picker {
+    width: 220px;
+
+    .o-mail-AvatarCardRoles-options {
+        max-height: 240px;
+    }
+}
+
 .o_avatar_card {
     .o_card_user_infos a:focus-visible {
         outline: none;

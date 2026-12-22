@@ -1,5 +1,5 @@
 import { Store } from "@mail/core/common/store_plugin";
-import { AvatarCard } from "@mail/core/web/avatar_card/avatar_card";
+import { AvatarCard, avatarCardShowsRoles } from "@mail/core/web/avatar_card/avatar_card";
 import { compareDatetime } from "@mail/utils/common/misc";
 
 import { getPopoverForTarget } from "@web/core/popover/popover";
@@ -27,8 +27,9 @@ const StorePatch = {
      * @override
      * @param {HTMLAnchorElement} link
      * @param {import("models").Message} [message]
+     * @param {Object} [ancestors] - Of the clicked mention, @see useAncestors
      */
-    onClickPartnerMention(link, message) {
+    onClickPartnerMention(link, message, ancestors) {
         // a click inside the mention does not close its card
         if (getPopoverForTarget(link)) {
             return;
@@ -37,6 +38,7 @@ const StorePatch = {
             id: Number(link.dataset.oeId),
             mentionMessage: message,
             model: "res.partner",
+            showRoles: avatarCardShowsRoles(ancestors),
         });
     },
 };
