@@ -55,6 +55,7 @@ This module provides the core of the Odoo Web Client.
             ('include', 'web._assets_core'),
 
             ('include', 'web.icons_fonts'),
+            'web/static/fonts/saudi_riyal_sign/saudi_riyal_sign.scss',
             'web/static/src/webclient/navbar/navbar.scss',
             'web/static/src/scss/animation.scss',
             'web/static/src/scss/mimetypes.scss',
@@ -176,6 +177,7 @@ This module provides the core of the Odoo Web Client.
             ('include', 'web._assets_bootstrap_frontend'),
 
             ('include', 'web.icons_fonts'),
+            'web/static/fonts/saudi_riyal_sign/saudi_riyal_sign.scss',
             'web/static/src/webclient/navbar/navbar.scss',
             'web/static/src/scss/animation.scss',
             'web/static/src/scss/base_frontend.scss',
@@ -294,6 +296,7 @@ This module provides the core of the Odoo Web Client.
             ('include', 'web.icons_fonts'),
             'web/static/src/webclient/actions/reports/icons_report.scss',
             'web/static/fonts/fonts.scss',
+            'web/static/fonts/saudi_riyal_sign/saudi_riyal_sign_report.scss',
 
             'web/static/src/webclient/actions/reports/bootstrap_review_report.scss',
             'web/static/src/webclient/actions/reports/report.scss',

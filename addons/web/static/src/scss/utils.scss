@@ -233,7 +233,9 @@
 // @param {integer} [$index] - the position where to add the support font, if
 //        not given, it will be placed before the generic one.
 @function o-add-unicode-support-font($font, $index: false) {
-    $-with-support-font: ();
+    // Must come first: Chrome does not repaint the sign with a fallback font
+    // that finishes loading after the text is displayed.
+    $-with-support-font: ('Odoo Saudi Riyal Sign',);
     @for $i from 1 through length($font) {
         $-part: nth($font, $i);
         @if $i == $index or $-part == serif or $-part == sans-serif {

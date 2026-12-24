@@ -1,0 +1,13 @@
+// wkhtmltopdf does not look for a missing character in the next fonts of the
+// list, so the sign is added to each font a company can select for its reports.
+@each $-font in ('Lato', 'Roboto', 'Open_Sans', 'Montserrat', 'Oswald', 'Raleway', 'Tajawal', 'Noto_Sans_Mono') {
+    @each $-type, $-weight in ('Regular': 400, 'Bold': 700) {
+        @font-face {
+            font-family: $-font;
+            src: url('./SaudiRiyalSign-#{$-type}.ttf') format('truetype');
+            font-weight: $-weight;
+            font-style: normal;
+            unicode-range: U+20C1;
+        }
+    }
+}

@@ -163,6 +163,7 @@
             "point_of_sale/static/src/app/plugins/offline_plugin.js",
             ("remove", "web/static/src/core/debug/**/*"),
             ('include', 'web.icons_fonts'),
+            'web/static/fonts/saudi_riyal_sign/saudi_riyal_sign.scss',
             "web/static/src/views/fields/formatters.js",
             "point_of_sale/static/src/utils.js",
             'bus/static/src/services/bus_plugin.js',
