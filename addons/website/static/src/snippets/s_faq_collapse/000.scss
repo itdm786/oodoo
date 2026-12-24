@@ -72,7 +72,13 @@
             border: 0;
             .card-header {
                 background-color: transparent;
-                @include font-size($font-size-lg * 1.5);
+                font-size: var(--o-bs-font-size-lg-x1-5-fluid);
+
+                /* Where the responsive font sizes of Bootstrap stop growing */
+                @media (min-width: 1200px) {
+                    font-size: calc(var(--o-bs-font-size-lg) * 1.5);
+                }
+
                 &:before {
                     content:'\f068';
                 }

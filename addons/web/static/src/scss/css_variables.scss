@@ -264,6 +264,7 @@
     --o-bs-font-size-base-fluid: #{rfs-fluid-value($font-size-base)};
     --o-bs-font-size-lg: #{$font-size-lg};
     --o-bs-font-size-lg-fluid: #{rfs-fluid-value($font-size-lg)};
+    --o-bs-font-size-lg-x1-5-fluid: #{rfs-fluid-value($font-size-lg * 1.5)};
     --o-bs-font-size-sm: #{$font-size-sm};
     --o-bs-font-size-sm-fluid: #{rfs-fluid-value($font-size-sm)};
     --o-bs-font-weight-bold: #{$font-weight-bold};
