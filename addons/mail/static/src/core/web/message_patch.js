@@ -4,7 +4,7 @@ import { markEventHandled } from "@web/core/utils/misc";
 import { _t } from "@web/core/l10n/translation";
 import { usePopover } from "@web/core/popover/popover_hook";
 import { patch } from "@web/core/utils/patch";
-import { AvatarCard } from "@mail/core/web/avatar_card/avatar_card";
+import { AvatarCard, avatarCardShowsRoles } from "@mail/core/web/avatar_card/avatar_card";
 
 patch(Message.prototype, {
     setup() {
@@ -50,6 +50,7 @@ patch(Message.prototype, {
                 this.avatarCard.open(target, {
                     id: this.message.author_id.id,
                     model: "res.partner",
+                    showRoles: avatarCardShowsRoles(this.ancestors),
                 });
             }
         }

@@ -1,13 +1,15 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 from collections import defaultdict
 
+from werkzeug.exceptions import NotFound
+
 from odoo.exceptions import AccessError, MissingError
-from odoo.fields import Domain
+from odoo.fields import Command, Domain
 from odoo.http import request
 
 from odoo.addons.mail.controllers.thread import ThreadController
 from odoo.addons.mail.models.mail_message import SHARE_DOMAIN
-from odoo.addons.mail.tools.discuss import Store
+from odoo.addons.mail.tools.discuss import Store, mail_route
 from odoo.addons.mail.tools.store_handler import store_handler
 
 
@@ -263,7 +265,7 @@ class WebclientController(ThreadController):
         )
 
     @store_handler("avatar_card")
-    def store_avatar_card(self, store: Store, id=None, model=None):
+    def store_avatar_card(self, store: Store, id=None, model=None, with_roles=False):
         if not id or model not in self._get_supported_avatar_card_models():
             return
         context = {
@@ -272,6 +274,33 @@ class WebclientController(ThreadController):
         }
         record = request.env[model].with_context(**context).search([("id", "=", id)])
         store.add(record, "_store_avatar_card_fields")
+        # res.role is readable by internal users only
+        if with_roles and model in ("res.users", "res.partner") and request.env.user._is_internal():
+            user = record if model == "res.users" else record.main_user_id
+            # active_test: archived roles are not shown
+            store.add(
+                user.with_context(active_test=True),
+                lambda res: res.many("role_ids", ["name"]),
+            )
+
+    @mail_route("/mail/role/search", methods=["POST"], type="jsonrpc", auth="user")
+    def mail_role_search(self, search_term="", limit=20):
+        roles = request.env["res.role"].search_fetch(
+            [("name", "ilike", search_term)], ["name"], limit=limit, order="name",
+        )
+        return {"store_data": Store().add(roles, ["name"]), "role_ids": roles.ids}
+
+    @mail_route("/mail/user/set_role", methods=["POST"], type="jsonrpc", auth="user")
+    def mail_user_set_role(self, user_id, role_id, assigned):
+        # same rights as managing the roles themselves (res.role ir.access)
+        if not request.env.user._is_admin():
+            raise AccessError(request.env._("Only administrators can change the roles of a user."))
+        user = request.env["res.users"].search([("id", "=", user_id)])
+        role = request.env["res.role"].search([("id", "=", role_id)])
+        if not user or not role:
+            raise NotFound()
+        user.role_ids = [Command.link(role.id) if assigned else Command.unlink(role.id)]
+        return Store().add(user, lambda res: res.many("role_ids", ["name"]))
 
     @classmethod
     def _get_supported_avatar_card_models(self):
