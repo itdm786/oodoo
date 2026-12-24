@@ -517,3 +517,18 @@ class TestL10nThEdiInet(AccountTestInvoicingHttpCommon):
         with self._mock_inet(SIGNED):
             self.env['account.move.send.wizard'].with_context(active_model=invoice._name, active_ids=invoice.ids).create({}).action_send_and_print()
         self.assertEqual(tax_invoice.l10n_th_edi_state, 'signed')
+
+        # The RD rejected it: once fixed, it is submitted again with the same number, as a new transaction.
+        tax_invoice._l10n_th_edi_inet_update_rd_state({'rd_status_code': 'E', 'rd_error_message': "Invalid buyer tax ID"})
+        with self._mock_inet(requests.ConnectionError()):
+            tax_invoice.action_l10n_th_edi_send()
+        rejected = {'status': 'OK', 'totalRecord': 1, 'xmlURL': ['https://inet/xml'], 'pdfURL': ['https://inet/pdf']}
+        with self._mock_inet(rejected, {**SIGNED, 'transactionCode': 'TX2'}) as calls:
+            self.env['account.move.send.wizard'].with_context(active_model=invoice._name, active_ids=invoice.ids).create({}).action_send_and_print()
+        self.assertRecordValues(tax_invoice, [{
+            'l10n_th_edi_state': 'signed',
+            'l10n_th_edi_rd_state': 'waiting',
+            'l10n_th_edi_error': False,
+            'l10n_th_edi_inet_transaction_code': 'TX2',
+        }])
+        self.assertEqual([endpoint for endpoint, _fields in calls], ['/getdocument/getdocumentparams', '/service/etaxsigndocument'])
