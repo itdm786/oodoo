@@ -11,6 +11,7 @@
             recordName="'shop_opt_products_design_classes'"
             showLists="false"
             showSecondaryImage="true"
+            isProductsBlock="true"
         />
     </BuilderRow>
     <BuilderRow id="this.filter_opt_row" position="after">
