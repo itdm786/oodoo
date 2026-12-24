@@ -1,0 +1,43 @@
+
+.s_alert[data-vcss='001'] {
+    margin: calc(var(--o-bs-grid-gutter-width) / 2) 0;
+    p, ul, ol {
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    &.s_alert_sm {
+        padding: calc(var(--o-bs-grid-gutter-width) / 3);
+        font-size: var(--o-bs-font-size-sm-fluid);
+
+        /* Where the responsive font sizes of Bootstrap stop growing */
+        @media (min-width: 1200px) {
+            font-size: var(--o-bs-font-size-sm);
+        }
+    }
+    &.s_alert_md {
+        padding: calc(var(--o-bs-grid-gutter-width) / 2);
+        font-size: var(--o-bs-font-size-base-fluid);
+
+        /* Where the responsive font sizes of Bootstrap stop growing */
+        @media (min-width: 1200px) {
+            font-size: var(--o-bs-font-size-base);
+        }
+    }
+    &.s_alert_lg {
+        padding: var(--o-bs-grid-gutter-width);
+        font-size: var(--o-bs-font-size-lg-fluid);
+
+        /* Where the responsive font sizes of Bootstrap stop growing */
+        @media (min-width: 1200px) {
+            font-size: var(--o-bs-font-size-lg);
+        }
+    }
+    .s_alert_icon {
+        float: left;
+        background-color: color-mix(in srgb, currentColor 15%, transparent);
+    }
+    .s_alert_content {
+        overflow: hidden;
+    }
+}

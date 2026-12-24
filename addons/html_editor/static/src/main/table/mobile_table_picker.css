@@ -1,0 +1,6 @@
+.o-we-tablesizepopover {
+    box-shadow: var(--box-shadow);
+    label {
+        padding: 10px;
+    }
+}
