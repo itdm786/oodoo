@@ -1029,8 +1029,9 @@ class HrEmployee(models.Model):
         :rtype: Intervals
         """
         adjusted_leaves = Intervals([])
-        for (start, stop, leave) in leave_intervals:
+        for (start, stop, leaves) in leave_intervals:
             tz = start.tzinfo
+<<<<<<< 5c4ffda08e59547830f0428f955ca4dbc139fe2e
             holiday = leave.holiday_id
             leave_start = start
             leave_stop = stop
@@ -1044,4 +1045,42 @@ class HrEmployee(models.Model):
                 leave_start = datetime.combine(start.date(), time.min, tz)
                 leave_stop = datetime.combine(stop.date() + timedelta(days=1), time.min, tz)
             adjusted_leaves |= Intervals([(leave_start, leave_stop, leave)])
+||||||| 4170fd70b28b669b15ec07164df02a473db6c561
+            holiday = leave.holiday_id
+            leave_start = start
+            leave_stop = stop
+            if holiday and holiday.work_entry_type_request_unit == 'half_day':
+                if holiday.request_date_from_period == 'am':
+                    leave_start = datetime.combine(start.date(), time.min, tz)
+                if holiday.request_date_from_period == 'pm':
+                    leave_start = datetime.combine(start.date(), time(12), tz)
+                if holiday.request_date_to_period == 'am':
+                    leave_stop = datetime.combine(stop.date(), time(12), tz)
+                if holiday.request_date_to_period == 'pm':
+                    leave_stop = datetime.combine(stop.date() + timedelta(days=1), time.min, tz)
+            elif holiday and holiday.work_entry_type_request_unit == 'day':
+                leave_start = datetime.combine(start.date(), time.min, tz)
+                leave_stop = datetime.combine(stop.date() + timedelta(days=1), time.min, tz)
+            adjusted_leaves |= Intervals([(leave_start, leave_stop, leave)])
+=======
+            # overlapping leaves share one interval: adjust each on its own dates
+            for leave in leaves:
+                holiday = leave.holiday_id
+                leave_start = max(start, leave.date_from.astimezone(tz))
+                leave_stop = min(stop, leave.date_to.astimezone(tz))
+
+                if holiday and holiday.work_entry_type_request_unit == 'half_day':
+                    if holiday.request_date_from_period == 'am':
+                        leave_start = datetime.combine(leave_start.date(), time.min, tz)
+                    if holiday.request_date_from_period == 'pm':
+                        leave_start = datetime.combine(leave_start.date(), time(12), tz)
+                    if holiday.request_date_to_period == 'am':
+                        leave_stop = datetime.combine(leave_stop.date(), time(12), tz)
+                    if holiday.request_date_to_period == 'pm':
+                        leave_stop = datetime.combine(leave_stop.date() + timedelta(days=1), time.min, tz)
+                elif holiday and holiday.work_entry_type_request_unit == 'day':
+                    leave_start = datetime.combine(leave_start.date(), time.min, tz)
+                    leave_stop = datetime.combine(leave_stop.date() + timedelta(days=1), time.min, tz)
+                adjusted_leaves |= Intervals([(leave_start, leave_stop, leave)])
+>>>>>>> 6db1768f2627f171d13de7bd6b138ee884404163
         return adjusted_leaves
