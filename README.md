@@ -22,6 +22,10 @@ For a developer installation, the original Odoo 9.0 bootstrap command is:
 wget -O- https://raw.githubusercontent.com/odoo/odoo/9.0/odoo.py | python
 ```
 
+## Contributor
+
+**Waris Rehman**
+
 ## License and attribution
 
 This project is based on Odoo 9.0 and remains subject to the licenses that apply to the original source code and bundled components. See the repository's `LICENSE`, `COPYRIGHT`, and individual source-file notices for full terms and attribution.
