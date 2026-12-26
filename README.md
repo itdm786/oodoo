@@ -1,39 +1,30 @@
-[![Build Status](http://runbot.odoo.com/runbot/badge/flat/1/9.0.svg)](http://runbot.odoo.com/runbot)
-[![Tech Doc](http://img.shields.io/badge/9.0-docs-8f8f8f.svg?style=flat)](http://www.odoo.com/documentation/9.0)
-[![Help](http://img.shields.io/badge/9.0-help-8f8f8f.svg?style=flat)](https://www.odoo.com/forum/help-1)
-[![Nightly Builds](http://img.shields.io/badge/9.0-nightly-8f8f8f.svg?style=flat)](http://nightly.odoo.com/)
+# Eduloopers – By TechLoopers
 
-Odoo
-----
+**Eduloopers** is an education and business management platform maintained and customized by **TechLoopers**.
 
-Odoo is a suite of web based open source business apps.
+This repository is based on the Odoo 9.0 open-source codebase. The original Odoo components, copyright notices, license terms, and third-party attributions remain applicable. This repository contains modifications and branding by TechLoopers; it is not an official Odoo release.
 
-The main Odoo Apps include an <a href="https://www.odoo.com/page/crm">Open Source CRM</a>, <a href="https://www.odoo.com/page/website-builder">Website Builder</a>, <a href="https://www.odoo.com/page/e-commerce">eCommerce</a>, <a href="https://www.odoo.com/page/project-management">Project Management</a>, <a href="https://www.odoo.com/page/accounting">Billing &amp; Accounting</a>, <a href="https://www.odoo.com/page/point-of-sale">Point of Sale</a>, <a href="https://www.odoo.com/page/employees">Human Resources</a>, Marketing, Manufacturing, Purchase Management, ...  
+## Platform overview
 
-Odoo Apps can be used as stand-alone applications, but they also integrate seamlessly so you get
-a full-featured <a href="https://www.odoo.com">Open Source ERP</a> when you install several Apps.
+The underlying Odoo framework provides integrated business applications and extensible modules. Eduloopers can be customized for education workflows and related organizational needs.
 
+## Getting started
 
-Getting started with Odoo
--------------------------
-For a standard installation please follow the <a href="https://www.odoo.com/documentation/9.0/setup/install.html">Setup instructions</a>
-from the documentation.
+For installation and development, follow the setup instructions for the underlying Odoo 9.0 codebase:
 
-If you are a developer you may type the following command at your terminal:
+- [Odoo 9.0 documentation](https://www.odoo.com/documentation/9.0/)
+- [Installation instructions](https://www.odoo.com/documentation/9.0/setup/install.html)
+- [Developer tutorials](https://www.odoo.com/documentation/9.0/tutorials.html)
 
-    wget -O- https://raw.githubusercontent.com/odoo/odoo/9.0/odoo.py | python
+For a developer installation, the original Odoo 9.0 bootstrap command is:
 
-Then follow <a href="https://www.odoo.com/documentation/9.0/tutorials.html">the developer tutorials</a>
+```bash
+wget -O- https://raw.githubusercontent.com/odoo/odoo/9.0/odoo.py | python
+```
 
+## License and attribution
 
-For Odoo employees
-------------------
+This project is based on Odoo 9.0 and remains subject to the licenses that apply to the original source code and bundled components. See the repository's `LICENSE`, `COPYRIGHT`, and individual source-file notices for full terms and attribution.
 
-To add the odoo-dev remote use this command:
-
-    $ ./odoo.py setup_git_dev
-
-To fetch odoo merge pull requests refs use this command:
-
-    $ ./odoo.py setup_git_review
-
+**Eduloopers – By TechLoopers**  
+Website: https://techloopers.com
